@@ -1,0 +1,228 @@
+:root {
+    /* Apple Weather Inspired Colors */
+    --bg-sunny: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%); /* Apple Sunny */
+    --bg-clear: linear-gradient(135deg, #56CCF2 0%, #2F80ED 100%); /* Apple Clear Day */
+    --bg-night: linear-gradient(to bottom, #0f0c29, #302b63, #24243e); /* Deep Night */
+    --bg-cloudy: linear-gradient(135deg, #BBD2C5 0%, #536976 100%); /* Cloudy/Mist */
+    --bg-rain: linear-gradient(135deg, #373B44 0%, #4286f4 100%); /* Apple Rain */
+    --bg-storm: linear-gradient(135deg, #232526 0%, #414345 100%); /* Storm */
+
+    --glass-light: rgba(255, 255, 255, 0.2);
+    --glass-dark: rgba(0, 0, 0, 0.2);
+    --border-light: rgba(255, 255, 255, 0.3);
+    --border-dark: rgba(0, 0, 0, 0.1);
+    
+    --text-light: #ffffff;
+    --text-dark: #1d1d1f;
+    
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    --radius: 20px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #333; /* Default */
+    transition: color 0.5s ease;
+}
+
+/* --- Dynamic Background --- */
+.app-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -2;
+    transition: background-image 1.5s ease;
+    background-size: cover;
+}
+
+/* --- Layout --- */
+.container {
+    max-width: 480px; /* Mobile Max Width for Desktop View */
+    margin: 0 auto;
+    padding: 40px 20px 100px 20px;
+    display: flex; flex-direction: column; gap: 30px;
+}
+
+/* --- Header & Hero --- */
+header {
+    text-align: center;
+}
+
+.location-badge {
+    font-size: 1.1rem; font-weight: 600; letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.temp-display {
+    font-size: 6.5rem;
+    font-weight: 200;
+    line-height: 0.9;
+    letter-spacing: -4px;
+    margin: 10px 0;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.condition-text {
+    font-size: 1.3rem; font-weight: 400; opacity: 0.95;
+}
+
+.high-low {
+    font-size: 1rem; font-weight: 400; opacity: 0.8; margin-top: 5px;
+}
+
+/* --- Hourly Scroll (Glass Pill) --- */
+.hourly-strip {
+    display: flex; overflow-x: auto; gap: 15px;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+.hourly-strip::-webkit-scrollbar { display: none; }
+
+.hour-pill {
+    min-width: 50px; height: 100px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 12px 5px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* --- Bento Grid (Cards) --- */
+.bento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius);
+    padding: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.card:hover { transform: scale(1.02); background: rgba(255, 255, 255, 0.25); }
+
+.card-header {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.9rem; font-weight: 600; opacity: 0.9; margin-bottom: 15px;
+}
+
+.card-value {
+    font-size: 1.8rem; font-weight: 600;
+}
+.card-sub {
+    font-size: 0.85rem; opacity: 0.8; margin-top: 5px;
+}
+
+/* --- Specific Visualizations --- */
+
+/* Wind Compass */
+.wind-compass {
+    width: 50px; height: 50px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    position: relative; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+}
+.wind-arrow {
+    position: absolute; width: 2px; height: 18px;
+    background: white;
+    transform-origin: bottom center;
+    transform: translate(-50%, -100%);
+}
+.wind-arrow::after { /* Arrowhead */
+    content:''; position: absolute; top:0; left:-4px;
+    border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 8px solid white;
+}
+
+/* Sun Dial */
+.sun-track {
+    width: 100%; height: 4px; background: rgba(255,255,255,0.2);
+    border-radius: 2px; position: relative; margin: 15px 0;
+}
+.sun-current {
+    position: absolute; width: 12px; height: 12px;
+    background: #FFD700; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    left: 50%; top: -4px; transform: translateX(-50%);
+    box-shadow: 0 0 10px #FFD700;
+}
+
+/* --- Weekly Forecast (Apple List Style) --- */
+.forecast-list {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    padding: 15px 0;
+    backdrop-filter: blur(20px);
+}
+.forecast-row {
+    display: grid;
+    grid-template-columns: 50px 1fr 60px;
+    align-items: center;
+    padding: 8px 20px;
+}
+.f-day { font-weight: 600; font-size: 1rem; }
+.f-visuals { display: flex; align-items: center; gap: 10px; }
+.f-icon { font-size: 1.4rem; }
+.f-bar-container { flex: 1; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; overflow: hidden; }
+.f-bar-fill { height: 100%; background: #56CCF2; border-radius: 2px; }
+.f-temp { text-align: right; font-weight: 400; font-size: 1rem; opacity: 0.9; }
+.f-low { font-size: 0.85rem; opacity: 0.6; }
+
+/* --- Controls & Search --- */
+.controls {
+    position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 15px; z-index: 100;
+}
+.btn-control {
+    background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.4);
+    color: white; padding: 10px 20px; border-radius: 30px;
+    backdrop-filter: blur(10px); cursor: pointer; font-family: 'Outfit'; font-weight: 500;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s;
+}
+.btn-control:hover { background: rgba(255,255,255,0.4); transform: translateY(-2px); }
+
+#searchModal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+    z-index: 200; display: none; justify-content: center; align-items: flex-start; padding-top: 20%;
+}
+#searchInput {
+    width: 80%; padding: 16px; font-size: 1.1rem; border-radius: 15px; border: none;
+    background: white; color: #333; font-family: 'Outfit'; outline: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Loader */
+.loader-wrapper {
+    position: fixed; inset: 0; background: inherit; z-index: 300;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.loader-wrapper.active { opacity: 1; pointer-events: all; }
+.spinner {
+    width: 40px; height: 40px; border: 3px solid rgba(255,255,255,0.3);
+    border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Adaptive Text Color */
+body.dark-mode { color: #fff; }
+body.light-mode { color: #1d1d1f; }
+body.light-mode .card-value, 
+body.light-mode .temp-display,
+body.light-mode .high-low { text-shadow: none; }
+body.light-mode .wind-arrow { background: #333; }
+body.light-mode .wind-arrow::after { border-bottom-color: #333; }

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Serene Weather | Apple Style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="A beautiful Apple-inspired weather application with real-time updates, 10-day forecast, and bento-grid details.">
+    <meta name="theme-color" content="#2F80ED">
+    <link rel="icon" href="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/cloud-sun.svg">
+</head>
+<body class="dark-mode">
+
+    <!-- Background -->
+    <div class="app-bg" id="appBg"></div>
+
+    <!-- Search -->
+    <div id="searchModal">
+        <input type="text" id="searchInput" placeholder="Search city..." autocomplete="off">
+    </div>
+
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <header>
+            <div class="location-badge" id="headerLoc">Locating...</div>
+            <div class="temp-display" id="temp">--</div>
+            <div class="condition-text" id="condition">Clear Sky</div>
+            <div class="high-low">H: <span id="tempMax">--</span>° &nbsp; L: <span id="tempMin">--</span>°</div>
+        </header>
+
+        <!-- Hourly Strip -->
+        <div class="hourly-strip" id="hourlyStrip">
+            <!-- JS Injected -->
+        </div>
+
+        <!-- Bento Grid Details -->
+        <div class="bento-grid">
+            
+            <!-- UV / Sun Card -->
+            <div class="card">
+                <div class="card-header">☀️ Sun Position</div>
+                <div class="sun-track">
+                    <div class="sun-current" id="sunPos"></div>
+                </div>
+                <div style="font-size: 0.8rem; margin-top: 5px; display:flex; justify-content:space-between;">
+                    <span>🌅 <span id="sunRise">--:--</span></span>
+                    <span>🌇 <span id="sunSet">--:--</span></span>
+                </div>
+            </div>
+
+            <!-- Wind Card -->
+            <div class="card">
+                <div class="card-header">💨 Wind</div>
+                <div class="wind-compass">
+                    <div class="wind-arrow" id="windArrow"></div>
+                </div>
+                <div style="text-align:center; margin-top: 10px;">
+                    <div class="card-value" style="font-size:1.4rem" id="windSpeed">--</div>
+                    <div class="card-sub">km/h</div>
+                </div>
+            </div>
+
+            <!-- Humidity -->
+            <div class="card">
+                <div class="card-header">💧 Humidity</div>
+                <div class="card-value" id="humidity">--%</div>
+                <div class="card-sub">Dew Point: <span id="dewPoint">--°</span></div>
+            </div>
+
+            <!-- Visibility -->
+            <div class="card">
+                <div class="card-header">👁️ Visibility</div>
+                <div class="card-value" style="font-size:1.4rem" id="visibility">--</div>
+                <div class="card-sub">km</div>
+            </div>
+        </div>
+
+        <!-- 10-Day Forecast List -->
+        <div style="margin-top: 10px;">
+            <div style="margin-bottom: 10px; font-weight: 600; font-size: 1.1rem;">10-Day Forecast</div>
+            <div class="forecast-list" id="forecastList">
+                <!-- JS Injected -->
+            </div>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button class="btn-control" onclick="openSearch()">🔍 Search</button>
+        <button class="btn-control" onclick="getLocation()">📍 My Location</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
